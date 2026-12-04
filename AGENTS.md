@@ -16,7 +16,7 @@
 - `AidokuTests/`: Swift Testing unit tests; `Support/` contains test helpers.
 - `Aidoku.xcodeproj/`: Xcode project, shared `Aidoku` scheme, and Swift Package Manager resolution.
 - `.swiftlint.yml`: authoritative lint configuration; `.github/workflows/`: lint and release automation; `ci_scripts/`: Xcode Cloud scripts.
-- Xcode Cloud is also configured for this repository. Its configuration is in `Aidoku.xcodeproj/xcshareddata/xcodecloud/`, and `ci_scripts/ci_post_clone.sh` prepares package plugin execution after cloning. Consider Xcode Cloud alongside GitHub Actions when changing CI or build settings.
+- Xcode Cloud is configured for this repository. The workflow (start conditions, actions, and TestFlight post-actions) lives in App Store Connect, not in Git; `Aidoku.xcodeproj/xcshareddata/xcodecloud/manifest.json` only records the product and target IDs, and `ci_scripts/ci_post_clone.sh` prepares package plugin execution after cloning. See `docs/XCODE_CLOUD.md` before changing build or release automation.
 - `Aidoku/Aidoku.xcconfig`, `Aidoku/Info.plist`, and `Aidoku/Aidoku.entitlements`: build identity, application metadata, and capabilities.
 
 ## Working with Xcode
