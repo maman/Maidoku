@@ -11,6 +11,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     private static let bannerHeight: CGFloat = 30
 
     var window: UIWindow?
+    /// A quick action that launched the app, performed once the scene is active and its views are on screen.
+    private var launchShortcutItem: UIApplicationShortcutItem?
     private var incognitoBannerView: UIView?
 
     var totalBannerHeight: CGFloat {
@@ -51,7 +53,17 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         if let url = connectionOptions.urlContexts.first?.url {
             UIApplication.shared.appDelegate?.handleUrl(url: url)
+        } else {
+            launchShortcutItem = connectionOptions.shortcutItem
         }
+    }
+
+    func windowScene(
+        _ windowScene: UIWindowScene,
+        performActionFor shortcutItem: UIApplicationShortcutItem,
+        completionHandler: @escaping (Bool) -> Void
+    ) {
+        completionHandler(HomeScreenQuickActions.perform(shortcutItem, in: window))
     }
 
     let contentHideView: UIView = {
@@ -68,12 +80,19 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func sceneDidBecomeActive(_ scene: UIScene) {
         contentHideView.removeFromSuperview()
 
+        if let launchShortcutItem {
+            self.launchShortcutItem = nil
+            HomeScreenQuickActions.perform(launchShortcutItem, in: window)
+        }
+
         Task {
             await YearInReviewManager.shared.generateIfAvailable()
         }
     }
 
     func sceneDidEnterBackground(_ scene: UIScene) {
+        HomeScreenQuickActions.update()
+
         if AppSettings.general.incognitoMode.get() {
             (scene as? UIWindowScene)?.windows.first?.addSubview(contentHideView)
         }

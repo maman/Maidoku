@@ -14,6 +14,7 @@ struct MangaView: View {
 
     @State private var targetChapterKey: String?
     @State private var openAction: OpenAction?
+    @State private var targetPage: Int?
 
     @State private var editMode = EditMode.inactive
     @State private var selectedChapters = Set<String>()
@@ -47,13 +48,15 @@ struct MangaView: View {
         manga: AidokuRunner.Manga,
         path: NavigationCoordinator,
         chapterKey: String? = nil,
-        openAction: OpenAction? = nil
+        openAction: OpenAction? = nil,
+        startPage: Int? = nil
     ) {
         let source = source ?? SourceManager.shared.store.source(for: manga.sourceKey)
         self._viewModel = StateObject(wrappedValue: ViewModel(source: source, manga: manga))
         self.path = path
         self._targetChapterKey = State(initialValue: chapterKey)
         self._openAction = State(initialValue: openAction)
+        self._targetPage = State(initialValue: startPage)
     }
 
     var body: some View {
@@ -205,6 +208,10 @@ struct MangaView: View {
                 }
                 self.openAction = nil
                 self.targetChapterKey = nil
+                if openChapter == nil {
+                    // the start page only applies to the chapter opened by the read action
+                    self.targetPage = nil
+                }
 
                 await viewModel.syncTrackerProgress()
 
@@ -237,7 +244,7 @@ struct MangaView: View {
                     }
                 }
             }
-            .fullScreenCover(item: $openChapter) { chapter in
+            .fullScreenCover(item: $openChapter, onDismiss: { targetPage = nil }) { chapter in
                 SwiftUIReaderNavigationController(
                     source: viewModel.source,
                     manga: {
@@ -249,7 +256,8 @@ struct MangaView: View {
                         }
                         return mangaWithFilteredChapters
                     }(),
-                    chapter: chapter
+                    chapter: chapter,
+                    startPage: targetPage
                 )
                 .ignoresSafeArea()
                 .navigationTransitionZoom(sourceID: chapter, in: transitionNamespace)

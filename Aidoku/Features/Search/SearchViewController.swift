@@ -14,6 +14,7 @@ class SearchViewController: UIViewController {
     private let searchController: UISearchController = .init(searchResultsController: nil)
 
     private var isSearchBarActive = false
+    private var activatesSearchOnAppear = false
     private var hasLoadedSources = false
     private var cancellables = Set<AnyCancellable>()
 
@@ -228,12 +229,29 @@ class SearchViewController: UIViewController {
             .store(in: &cancellables)
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if activatesSearchOnAppear {
+            activatesSearchOnAppear = false
+            searchController.searchBar.becomeFirstResponder()
+        }
+    }
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         // fixes scope bar being hidden when dismissing and re-presenting the view
         if let containerView = searchController.searchBar.value(forKey: "_scopeBarContainerView") as? UIView {
             containerView.alpha = 1
             containerView.isHidden = false
+        }
+    }
+
+    func activateSearch() {
+        if viewIfLoaded?.window != nil {
+            searchController.searchBar.becomeFirstResponder()
+        } else {
+            // the search bar can only take focus once the tab switch shows it
+            activatesSearchOnAppear = true
         }
     }
 

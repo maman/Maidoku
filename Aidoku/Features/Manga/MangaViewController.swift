@@ -35,6 +35,7 @@ class MangaViewController: UIHostingController<MangaView> {
         parent: UIViewController?,
         chapterKey: String? = nil,
         openAction: MangaView.OpenAction? = nil,
+        startPage: Int? = nil,
         mangaInfo: MangaInfo? = nil
     ) {
         self.manga = manga
@@ -44,7 +45,8 @@ class MangaViewController: UIHostingController<MangaView> {
             manga: manga,
             path: NavigationCoordinator(rootViewController: parent),
             chapterKey: chapterKey,
-            openAction: openAction
+            openAction: openAction,
+            startPage: startPage
         ))
 
         navigationItem.title = manga.title

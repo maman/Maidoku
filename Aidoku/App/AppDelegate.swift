@@ -541,6 +541,7 @@ extension AppDelegate {
                         let chapterKey = pathComponents[safe: 1]?.removingPercentEncoding ?? pathComponents[safe: 1]
                         let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
                         let action = components?.queryItems?.first(where: { $0.name == "action" })?.value.flatMap(MangaView.OpenAction.init)
+                        let page = components?.queryItems?.first(where: { $0.name == "page" })?.value.flatMap { Int($0) }
 
                         navigationController.pushViewController(
                             MangaViewController(
@@ -548,7 +549,8 @@ extension AppDelegate {
                                 manga: manga,
                                 parent: navigationController.topViewController,
                                 chapterKey: chapterKey, // /sourceId/mangaId/chapterId
-                                openAction: action // ?action={read,readNext,readLatest}
+                                openAction: action, // ?action={read,readNext,readLatest}
+                                startPage: page // &page=N (with action=read)
                             ),
                             animated: true
                         )

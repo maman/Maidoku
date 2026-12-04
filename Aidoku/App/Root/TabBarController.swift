@@ -225,6 +225,17 @@ class TabBarController: UITabBarController {
 
 extension TabBarController {
     func search(for query: String) {
+        showSearchTab()
+        searchController.search(for: query)
+    }
+
+    /// Opens the search tab with its search field focused.
+    func activateSearch() {
+        showSearchTab()
+        searchController.activateSearch()
+    }
+
+    private func showSearchTab() {
         if #available(iOS 26.0, *) {
             selectedTab = tabs.last
         } else {
@@ -232,7 +243,6 @@ extension TabBarController {
         }
 
         searchNavigationController?.popToRootViewController(animated: false)
-        searchController.search(for: query)
     }
 
     func showLibraryRefreshView() {
