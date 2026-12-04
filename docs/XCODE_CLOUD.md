@@ -20,6 +20,8 @@ TestFlight group; documentation-only changes do not start a build.
 - Project: `Aidoku.xcodeproj`
 - Scheme: `Aidoku`
 - Platform: iOS
+- Xcode: `27.3 beta 2`
+- macOS: `27.3 beta 2`
 
 ### Start condition
 
@@ -78,11 +80,38 @@ Internal testers do not require Beta App Review. Create the group under
 TestFlight → Internal Testing in App Store Connect before selecting it in the
 workflow.
 
+### Xcode 27.3 workaround
+
+The workflow uses **Xcode 27.3 beta 2** with **macOS 27.3 beta 2**.
+
+Xcode 27.0–27.2 in Xcode Cloud fail the archive export for apps that use
+`com.apple.developer.user-fonts` with `app-usage`:
+
+```text
+Automatic signing cannot update bundle identifier "app.aidoku.Aidoku-m".
+Automatic signing cannot update your registered bundle identifier to enable
+Font Enumeration.
+```
+
+This happens even when the App ID has the Fonts capability enabled; no
+additional App ID checkbox is required. Xcode 27.3 beta 2 completed the export
+successfully in this repository. Xcode 26.6 cannot compile the project because
+it uses `ContentBuilder` and newer Swift language features.
+
+Keep the workflow on Xcode 27.3 beta 2, or a later Xcode 27.3+ release, until
+Apple fixes the 27.2 export path. When a stable 27.3 or later is available,
+switch to it, run a source-change build, and confirm the TestFlight build is
+`VALID` and `IN_BETA_TESTING`. If you must return to 27.2, request the Font
+Enumeration entitlement for the App ID from Apple, or temporarily remove
+`app-usage` from `Aidoku/Aidoku.entitlements`; removing it disables listing
+user-installed fonts.
+
 ## Apply the settings
 
-The current `Testflight Internal` workflow already has the start condition and
-the internal-only archive action. Use these steps when recreating it, and
-confirm the TestFlight post-action and group in the editor.
+The current `Testflight Internal` workflow already has the start condition, the
+internal-only archive action, and the Xcode 27.3 beta 2 environment. Use these
+steps when recreating it, and confirm the TestFlight post-action and group in
+the editor.
 
 In App Store Connect:
 
@@ -102,7 +131,8 @@ In Xcode, the same editor is available from the Report navigator: open the
 1. Push a commit that only edits `README.md` or `docs/`. Confirm the workflow
    creates no new build run.
 2. Push a commit that changes a file under `Aidoku/`. Confirm Xcode Cloud
-   archives the app and the internal TestFlight group receives the build.
+   archives the app, the internal TestFlight group receives the build, and the
+   build appears in TestFlight as `VALID` / `IN_BETA_TESTING`.
 3. If the archive succeeds but TestFlight does not receive the build, check
    the post-action and the internal tester group in App Store Connect.
 
