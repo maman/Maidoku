@@ -20,3 +20,17 @@ build/
 
 # Xcode-Build-Server
 buildServer.json
+
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+!.env.*.example
+.aws/
+*.p8
+*.p12
+*.pfx
+*.mobileprovision
+AuthKey_*.p8
+id_rsa
+id_ed25519
