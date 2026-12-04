@@ -666,13 +666,13 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-        EE51F710303B000000000001 /* XCRemoteSwiftPackageReference "SwiftLintPlugins" */ = {
-		    isa = XCRemoteSwiftPackageReference;
-		    repositoryURL = "https://github.com/SimplyDanny/SwiftLintPlugins";
-		    requirement = {
+		EE51F710303B000000000001 /* XCRemoteSwiftPackageReference "SwiftLintPlugins" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SimplyDanny/SwiftLintPlugins";
+			requirement = {
 				kind = exactVersion;
 				version = 0.63.3;
-		    };
+			};
 		};
 		EE7A41EF2F5D20000044AF4C /* XCRemoteSwiftPackageReference "hoshidicts" */ = {
 			isa = XCRemoteSwiftPackageReference;
