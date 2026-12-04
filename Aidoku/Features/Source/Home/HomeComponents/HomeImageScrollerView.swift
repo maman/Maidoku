@@ -116,7 +116,7 @@ struct HomeImageScrollerView: View {
                                 currentPage = nextPage
                             }
                         }
-                        .onChange(of: currentPage) { _ in
+                        .onChange(of: currentPage) { _, _ in
                             if timerPublish {
                                 timerPublish = false
                                 return

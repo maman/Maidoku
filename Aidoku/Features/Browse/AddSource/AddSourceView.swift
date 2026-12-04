@@ -249,7 +249,7 @@ struct AddSourceView: View {
                         return true
                     }
                 )
-                .background(NavigationLink("", destination: LocalSetupView(), isActive: $showLocalSetup).hidden())
+                .navigationDestination(isPresented: $showLocalSetup) { LocalSetupView() }
             }
 
             ExternalSourceTableCell(
@@ -266,7 +266,7 @@ struct AddSourceView: View {
                     return true
                 }
             )
-            .background(NavigationLink("", destination: KomgaSetupView(), isActive: $showKomgaSetup).hidden())
+            .navigationDestination(isPresented: $showKomgaSetup) { KomgaSetupView() }
 
             ExternalSourceTableCell(
                 source: .init(
@@ -282,7 +282,7 @@ struct AddSourceView: View {
                     return true
                 }
             )
-            .background(NavigationLink("", destination: KavitaSetupView(), isActive: $showKavitaSetup).hidden())
+            .navigationDestination(isPresented: $showKavitaSetup) { KavitaSetupView() }
 
             ExternalSourceTableCell(
                 source: .init(
@@ -298,7 +298,7 @@ struct AddSourceView: View {
                     return true
                 }
             )
-            .background(NavigationLink("", destination: SuwayomiSetupView(), isActive: $showSuwayomiSetup).hidden())
+            .navigationDestination(isPresented: $showSuwayomiSetup) { SuwayomiSetupView() }
         }
     }
 

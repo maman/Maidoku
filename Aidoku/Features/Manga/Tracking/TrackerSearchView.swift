@@ -109,14 +109,14 @@ struct TrackerSearchView: View {
             }
             .animation(.default, value: results)
             .navigationBarTitleDisplayMode(.inline)
-            .onChange(of: query) { _ in
+            .onChange(of: query) { _, _ in
                 guard !query.isEmpty else {
                     results = []
                     return
                 }
                 search(query: query, delay: true)
             }
-            .onChange(of: includeNsfw) { _ in
+            .onChange(of: includeNsfw) { _, _ in
                 search(query: query, delay: false)
             }
             .customSearchable(

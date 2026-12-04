@@ -57,7 +57,7 @@ struct TrackerListView: View {
             }
         }
         .padding([.bottom])
-        .onChange(of: refresh) { _ in } // in order to trigger a refresh
+        .onChange(of: refresh) { _, _ in } // in order to trigger a refresh
         .onReceive(refreshPublisher) { _ in
             withAnimation {
                 loadTrackItems()

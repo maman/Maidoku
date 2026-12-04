@@ -46,7 +46,7 @@ private struct InterfaceOrientationsViewModifier: ViewModifier {
             .onDisappear {
                 InterfaceOrientationCoordinator.shared.unregister(orientationsWithID: id)
             }
-            .onChange(of: orientations) { newValue in
+            .onChange(of: orientations) { _, newValue in
                 if orientations.isEmpty {
                     InterfaceOrientationCoordinator.shared.unregister(orientationsWithID: id)
                 } else {

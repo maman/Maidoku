@@ -129,7 +129,7 @@ extension SettingsView {
         }
         .searchable(text: $searchText)
         .navigationTitle(NSLocalizedString("SETTINGS"))
-        .onChange(of: searchText) { _ in
+        .onChange(of: searchText) { _, _ in
             search()
         }
         .animation(.default, value: recapManager.isAvailable)
@@ -620,7 +620,7 @@ private struct LayoutSettingView: View {
                 ))
             }
         }
-        .onChange(of: selection) { newValue in
+        .onChange(of: selection) { _, newValue in
             AppSettings.appearance.layout.set(newValue)
         }
     }

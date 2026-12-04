@@ -171,10 +171,10 @@ struct FilterGroupCreateView: View {
                     .disabled(!isValid)
                 }
             }
-            .onChange(of: title) { _ in
+            .onChange(of: title) { _, _ in
                 checkValidity()
             }
-            .onChange(of: filters) { _ in
+            .onChange(of: filters) { _, _ in
                 if filters.isEmpty {
                     isValid = false
                 } else if !isValid {

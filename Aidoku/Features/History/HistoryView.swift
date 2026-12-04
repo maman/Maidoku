@@ -81,7 +81,7 @@ struct HistoryView: View {
             }
         )
         .environment(\.autocorrectionDisabled, true)
-        .onChange(of: searchText) { newValue in
+        .onChange(of: searchText) { _, newValue in
             Task {
                 await viewModel.search(query: newValue, delay: true)
             }
@@ -200,7 +200,7 @@ struct HistoryView: View {
         .introspect(.listCell, on: .iOS(.v16, .v17, .v18, .v26, .v27)) { entity in
             // match cell background color to list background color when not selected (plain cell style)
             guard let cell = entity as? UICollectionViewListCell, cell.tag != 1 else { return }
-            cell.backgroundConfiguration = UIBackgroundConfiguration.listPlainCell()
+            cell.backgroundConfiguration = UIBackgroundConfiguration.listCell()
             cell.tag = 1
         }
         .swipeActions(edge: .trailing) {
@@ -231,7 +231,7 @@ struct HistoryView: View {
                             }
                         }
                     }
-                    .onChange(of: viewModel.filteredHistory) { _ in
+                    .onChange(of: viewModel.filteredHistory) { _, _ in
                         // trigger check to see if the loading more view is still visible after content is added
                         Task {
                             try? await Task.sleep(nanoseconds: 10_000_000) // wait 10ms

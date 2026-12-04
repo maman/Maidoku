@@ -142,21 +142,21 @@ struct TrackerView: View {
         }
         .padding([.top, .horizontal])
         // handle state updates
-        .onChange(of: score) { newValue in
+        .onChange(of: score) { _, newValue in
             let new = newValue != nil ? info.scoreType == .tenPointDecimal ? Int(newValue! * 10) : Int(newValue!) : nil
             guard state?.score != new else { return }
             state?.score = new
             update.score = new
             stateUpdated = true
         }
-        .onChange(of: scoreOption) { newValue in
+        .onChange(of: scoreOption) { _, newValue in
             let new = newValue.flatMap { info.scoreOptions[safe: $0]?.1 }
             guard state?.score != new else { return }
             state?.score = new
             update.score = new
             stateUpdated = true
         }
-        .onChange(of: statusOption) { newValue in
+        .onChange(of: statusOption) { _, newValue in
             let new = info.supportedStatuses.count > newValue ?? 100 ? info.supportedStatuses[newValue!] : nil
             guard state?.status != new else { return }
             if new == .completed || new == .dropped {
@@ -166,26 +166,26 @@ struct TrackerView: View {
             update.status = new
             stateUpdated = true
         }
-        .onChange(of: lastReadChapter) { newValue in
+        .onChange(of: lastReadChapter) { _, newValue in
             guard state?.lastReadChapter != newValue else { return }
             state?.lastReadChapter = newValue
             update.lastReadChapter = newValue
             stateUpdated = true
         }
-        .onChange(of: lastReadVolume) { newValue in
+        .onChange(of: lastReadVolume) { _, newValue in
             let new = newValue != nil ? Int(floor(newValue!)) : nil
             guard state?.lastReadVolume != new else { return }
             state?.lastReadVolume = new
             update.lastReadVolume = new
             stateUpdated = true
         }
-        .onChange(of: startReadDate) { newValue in
+        .onChange(of: startReadDate) { _, newValue in
             guard state?.startReadDate != newValue else { return }
             state?.startReadDate = newValue
             update.startReadDate = newValue == nil ? Date(timeIntervalSince1970: 0) : newValue
             stateUpdated = true
         }
-        .onChange(of: finishReadDate) { newValue in
+        .onChange(of: finishReadDate) { _, newValue in
             guard state?.finishReadDate != newValue else { return }
             state?.finishReadDate = newValue
             update.finishReadDate = newValue == nil ? Date(timeIntervalSince1970: 0) : newValue

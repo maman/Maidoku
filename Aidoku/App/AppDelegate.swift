@@ -106,6 +106,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
+        Reachability.startMonitoring()
         UserDefaults.standard.register(
             defaults: [
                 "History.lockHistoryTab": false,
@@ -844,7 +845,7 @@ extension AppDelegate: ImagePipeline.Delegate {
 }
 
 extension AppDelegate: @MainActor UNUserNotificationCenterDelegate {
-    func userNotificationCenter(
+    private func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification,
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void

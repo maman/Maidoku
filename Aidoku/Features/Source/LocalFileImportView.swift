@@ -95,7 +95,9 @@ extension LocalFileImportView.ContentView {
                 } else if let fileInfo {
                     fileInfoView(fileInfo)
                 }
-                NavigationLink("", destination: newSeriesConfigPage, isActive: $showSeriesConfigurePage)
+            }
+            .navigationDestination(isPresented: $showSeriesConfigurePage) {
+                newSeriesConfigPage
             }
             .padding(.horizontal)
             .toolbar {
@@ -156,10 +158,10 @@ extension LocalFileImportView.ContentView {
                 )
                 .ignoresSafeArea()
             }
-            .onChange(of: fileInfo) { _ in
+            .onChange(of: fileInfo) { _, _ in
                 loadFileInfoFields()
             }
-            .onChange(of: importing) { newValue in
+            .onChange(of: importing) { _, newValue in
                 if !newValue && !loadingFile {
                     withAnimation {
                         loadingImport = false
@@ -306,10 +308,10 @@ extension LocalFileImportView.ContentView {
                         fieldTextView(NSLocalizedString("VOLUME_CHAPTER_EMPTY_ERROR"), error: true)
                     }
                 }
-                .onChange(of: volume) { _ in
+                .onChange(of: volume) { _, _ in
                     validateVolumeChapter()
                 }
-                .onChange(of: chapter) { _ in
+                .onChange(of: chapter) { _, _ in
                     validateVolumeChapter()
                 }
 
@@ -339,7 +341,7 @@ extension LocalFileImportView.ContentView {
                         fieldTextView(NSLocalizedString("ADD_TO_OTHER_SERIES_INFO"))
                     }
                 }
-                .onChange(of: selectedMangaId) { _ in
+                .onChange(of: selectedMangaId) { _, _ in
                     validateSeriesName()
                     Task {
                         if !selectedMangaId.isEmpty {
@@ -510,7 +512,7 @@ extension LocalFileImportView.ContentView {
                         fieldTextView(NSLocalizedString("SERIES_TITLE_EMPTY_ERROR"), error: true)
                     }
                 }
-                .onChange(of: seriesName) { _ in
+                .onChange(of: seriesName) { _, _ in
                     validateSeriesName()
                 }
 
@@ -605,7 +607,7 @@ extension LocalFileImportView.ContentView {
             .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always))
             .navigationTitle(NSLocalizedString("SELECT_SERIES"))
             .navigationBarTitleDisplayMode(.inline)
-            .onChange(of: searchText) { _ in
+            .onChange(of: searchText) { _, _ in
                 searchTask?.cancel()
                 searchTask = Task {
                     let results = await LocalFileDataManager.shared.fetchLocalSeriesInfo(query: searchText)
@@ -704,7 +706,7 @@ private struct PresentationDetentHandler<Content: View & Sendable>: View {
         content
             .presentationDetents(detents, selection: $detent)
             .presentationDragIndicator(.hidden)
-            .onChange(of: fullyPresented) { newValue in
+            .onChange(of: fullyPresented) { _, newValue in
                 if newValue {
                     Task {
                         detents = [defaultDetent, .large]

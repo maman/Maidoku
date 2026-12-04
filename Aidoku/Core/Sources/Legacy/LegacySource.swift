@@ -33,7 +33,8 @@ extension AidokuRunner.Source {
     }
 }
 
-final class LegacySourceRunner: AidokuRunner.Runner {
+// Legacy Source is not Sendable; runner requests delegate to its SourceActor.
+final class LegacySourceRunner: AidokuRunner.Runner, @unchecked Sendable {
     let source: Source
 
     let features: SourceFeatures

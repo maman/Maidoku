@@ -125,7 +125,7 @@ struct HeatmapView: View {
             .onAppear {
                 proxy.scrollTo("lastWeek")
             }
-            .onChange(of: data) { _ in
+            .onChange(of: data) { _, _ in
                 proxy.scrollTo("lastWeek", anchor: .trailing)
             }
         }

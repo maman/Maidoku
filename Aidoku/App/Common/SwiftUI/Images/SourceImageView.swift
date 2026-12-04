@@ -66,7 +66,7 @@ struct SourceImageView: View {
                 await loadImageRequest(url: imageUrl)
             }
         }
-        .onChange(of: imageUrl) { newValue in
+        .onChange(of: imageUrl) { _, newValue in
             imageRequest = nil
             Task {
                 await loadImageRequest(url: newValue)

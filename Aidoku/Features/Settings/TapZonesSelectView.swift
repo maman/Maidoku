@@ -59,7 +59,7 @@ struct TapZonesSelectView: View {
             .padding(.horizontal)
         }
         .navigationTitle(NSLocalizedString("TAP_ZONES"))
-        .onChange(of: selectedTapZones) { _ in
+        .onChange(of: selectedTapZones) { _, _ in
             UserDefaults.standard.setValue(selectedTapZones.value, forKey: "Reader.tapZones")
             NotificationCenter.default.post(name: .readerTapZones, object: nil)
         }

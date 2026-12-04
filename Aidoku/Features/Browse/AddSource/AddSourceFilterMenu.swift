@@ -85,11 +85,11 @@ struct AddSourceFilterMenu: View {
                 Image(systemName: "line.3.horizontal.decrease.circle")
             }
         }
-        .onChange(of: contentRatings) { _ in
+        .onChange(of: contentRatings) { _, _ in
             AppSettings.browse.contentRatings.set(contentRatings)
             NotificationCenter.default.post(name: .filterExternalSources, object: nil)
         }
-        .onChange(of: selectedLanguages) { _ in
+        .onChange(of: selectedLanguages) { _, _ in
             AppSettings.browse.languages.set(selectedLanguages)
             NotificationCenter.default.post(name: .filterExternalSources, object: nil)
         }
@@ -101,8 +101,8 @@ struct AddSourceFilterMenu: View {
             }
 
             // bring local language to top
-            languageCodes.removeAll { $0 == Locale.current.languageCode || $0 == "multi" || $0 == "All" }
-            if let code = Locale.current.languageCode {
+            languageCodes.removeAll { $0 == Locale.current.language.languageCode?.identifier || $0 == "multi" || $0 == "All" }
+            if let code = Locale.current.language.languageCode?.identifier {
                 languageCodes.insert(code, at: 0)
             }
 

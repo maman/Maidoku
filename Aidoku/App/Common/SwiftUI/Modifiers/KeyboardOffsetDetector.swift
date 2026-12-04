@@ -35,7 +35,7 @@ private struct KeyboardOffsetDetector: ViewModifier {
                 }
             content
         }
-        .onChange(of: keyboardOffset) { newVal in
+        .onChange(of: keyboardOffset) { _, newVal in
             offset = newVal
         }
     }

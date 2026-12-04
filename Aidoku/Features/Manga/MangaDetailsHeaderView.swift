@@ -245,22 +245,22 @@ struct MangaDetailsHeaderView: View {
         .foregroundStyle(.primary)
         .textCase(.none)
         .padding(.top, 10)
-        .onChange(of: manga) { _ in
+        .onChange(of: manga) { _, _ in
             animationTrigger.toggle()
         }
-        .onChange(of: nextChapter) { _ in
+        .onChange(of: nextChapter) { _, _ in
             updateReadButtonText()
         }
-        .onChange(of: readingInProgress) { _ in
+        .onChange(of: readingInProgress) { _, _ in
             updateReadButtonText()
         }
-        .onChange(of: allChaptersLocked) { _ in
+        .onChange(of: allChaptersLocked) { _, _ in
             updateReadButtonText()
         }
-        .onChange(of: allChaptersRead) { _ in
+        .onChange(of: allChaptersRead) { _, _ in
             updateReadButtonText()
         }
-        .onChange(of: source != nil) { _ in
+        .onChange(of: source != nil) { _, _ in
             updateReadButtonText()
         }
         .onReceive(NotificationCenter.default.publisher(for: .updateTrackers)) { _ in

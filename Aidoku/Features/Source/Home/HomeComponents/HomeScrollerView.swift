@@ -191,7 +191,7 @@ struct HomeScrollerView: View {
                         await loadBookmarked()
                     }
                 }
-                .onChange(of: entries) { _ in
+                .onChange(of: entries) { _, _ in
                     Task {
                         await loadBookmarked()
                     }

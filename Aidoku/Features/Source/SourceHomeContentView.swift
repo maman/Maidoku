@@ -96,7 +96,7 @@ struct SourceHomeContentView: View {
                 // update listingSelection when header selection changes;
                 // a separate variable is used in order to perform the rest of the changes along with listingSelection
                 // immediately rather than having a slight delay
-                .onChange(of: headerListingSelection) { value in
+                .onChange(of: headerListingSelection) { _, value in
                     loadListingTask?.cancel()
                     loadListingTask = Task {
                         withAnimation {
@@ -138,7 +138,7 @@ struct SourceHomeContentView: View {
                     }
                 }
             }
-            .onChange(of: listings) { value in
+            .onChange(of: listings) { _, value in
                 // reset listing selection to the first if the selected one disappears
                 let maxListings = value.count - (source.features.providesHome ? 0 : 1)
                 if listingSelection > maxListings {
@@ -170,7 +170,7 @@ struct SourceHomeContentView: View {
             .onAppear {
                 containerWidth = geometry.size.width
             }
-            .onChange(of: geometry.size.width) { width in
+            .onChange(of: geometry.size.width) { _, width in
                 containerWidth = width
             }
         }

@@ -71,7 +71,7 @@ struct AutomaticBackupsView: View {
                     }
                 }
             }
-            .onChange(of: enabled.value) { _ in
+            .onChange(of: enabled.value) { _, _ in
                 Task {
                     await BackupManager.shared.scheduleAutoBackup()
                 }

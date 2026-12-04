@@ -93,7 +93,7 @@ struct MangaCoverPageView: View {
                 ImagePicker(image: $uploadedCover)
                     .ignoresSafeArea()
             }
-            .onChange(of: uploadedCover) { newImage in
+            .onChange(of: uploadedCover) { _, newImage in
                 guard let newImage else { return }
 
                 Task {

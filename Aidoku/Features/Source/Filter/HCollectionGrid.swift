@@ -77,7 +77,7 @@ where
                 .onAppear {
                     contentSize = geometry.size
                 }
-                .onChange(of: geometry.size) { newValue in
+                .onChange(of: geometry.size) { _, newValue in
                     contentSize = newValue
                 }
         })

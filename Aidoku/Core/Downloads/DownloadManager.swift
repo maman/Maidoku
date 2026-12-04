@@ -84,7 +84,8 @@ actor DownloadManager {
                             return nil
                         }
                         // otherwise, load file as text
-                        let text: String? = try? String(contentsOf: url)
+                        var encoding = String.Encoding.utf8
+                        let text: String? = try? String(contentsOf: url, usedEncoding: &encoding)
                         guard let text else { return nil }
                         return AidokuRunner.Page(content: .text(text))
                     } else if LocalFileManager.allowedImageExtensions.contains(url.pathExtension) {
@@ -108,7 +109,8 @@ actor DownloadManager {
                     index <= pages.count
                 else { break }
                 pages[index - 1].hasDescription = true
-                pages[index - 1].description = try? String(contentsOf: descriptionFile)
+                var encoding = String.Encoding.utf8
+                pages[index - 1].description = try? String(contentsOf: descriptionFile, usedEncoding: &encoding)
             }
 
             return pages

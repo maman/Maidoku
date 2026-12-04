@@ -76,16 +76,16 @@ struct SearchContentView: View {
         .detectKeyboardOffset($keyboardOffset)
         .animation(.default, value: viewModel.results)
         .navigationTitle(NSLocalizedString("SEARCH"))
-        .onChange(of: searchText) { newValue in
+        .onChange(of: searchText) { _, newValue in
             if newValue.isEmpty {
                 viewModel.results = []
             }
             viewModel.search(query: newValue, delay: true)
         }
-        .onChange(of: searchCommitToggle) { _ in
+        .onChange(of: searchCommitToggle) { _, _ in
             viewModel.search(query: searchText, delay: false)
         }
-        .onChange(of: filters) { newValue in
+        .onChange(of: filters) { _, newValue in
             viewModel.updateFilters(newValue)
         }
     }

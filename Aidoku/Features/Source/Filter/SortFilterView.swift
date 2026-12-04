@@ -83,13 +83,13 @@ struct SortFilterView: View {
                 chevron: true
             )
         }
-        .onChange(of: selectedOption) { _ in
+        .onChange(of: selectedOption) { _, _ in
             updateFilter()
         }
-        .onChange(of: ascending) { _ in
+        .onChange(of: ascending) { _, _ in
             updateFilter()
         }
-        .onChange(of: enabledFilters) { _ in
+        .onChange(of: enabledFilters) { _, _ in
             if let enabledFilter = enabledFilters.first(where: { $0.id == filter.id }) {
                 if case .sort(let value) = enabledFilter {
                     selectedOption = Int(value.index)

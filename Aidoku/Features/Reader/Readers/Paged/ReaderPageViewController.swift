@@ -83,6 +83,9 @@ class ReaderPageViewController: BaseObservingViewController {
         self.type = type
         self.delegate = delegate
         super.init()
+        registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitAccessibilityContrast.self]) { (self: Self, _) in
+            self.loadPageBackground() // Restore the page background after appearance changes.
+        }
 
         // need this so the page / chapters can be set before the rest of the views are loaded
         switch type {
@@ -172,11 +175,6 @@ class ReaderPageViewController: BaseObservingViewController {
                 self?.updateDoubleTapZoomSetting()
             }
         }
-    }
-
-    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-        loadPageBackground() // fix page background resetting on system appearance change
     }
 
     func setPage(_ page: Page, sourceId: String? = nil, skipProcessing: Bool = false) {

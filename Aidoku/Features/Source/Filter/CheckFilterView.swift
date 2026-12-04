@@ -66,10 +66,10 @@ struct CheckFilterView: View {
                 }()
             )
         }
-        .onChange(of: state) { _ in
+        .onChange(of: state) { _, _ in
             updateFilter()
         }
-        .onChange(of: enabledFilters) { _ in
+        .onChange(of: enabledFilters) { _, _ in
             if let enabledFilter = enabledFilters.first(where: { $0.id == filter.id }) {
                 if case .check(_, let value) = enabledFilter {
                     state = value

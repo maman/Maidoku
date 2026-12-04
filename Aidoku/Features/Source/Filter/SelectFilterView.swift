@@ -78,10 +78,10 @@ struct SelectFilterView: View {
                 .navigationBarTitleDisplayMode(.inline)
             }
         }
-        .onChange(of: selectedOption) { _ in
+        .onChange(of: selectedOption) { _, _ in
             updateFilter()
         }
-        .onChange(of: enabledFilters) { _ in
+        .onChange(of: enabledFilters) { _, _ in
             if let enabledFilter = enabledFilters.first(where: { $0.id == filter.id }) {
                 if case let .select(_, value) = enabledFilter {
                     selectedOption = value
@@ -154,7 +154,7 @@ struct SelectFilterGroupView: View {
                 listBody
             }
         }
-        .onChange(of: searchText) { newValue in
+        .onChange(of: searchText) { _, newValue in
             if let newValue, !newValue.isEmpty {
                 filteredOptions = allOptions.filter { $0.title.localizedCaseInsensitiveContains(newValue) }
             } else {

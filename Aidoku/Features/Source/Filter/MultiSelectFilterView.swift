@@ -93,13 +93,13 @@ struct MultiSelectFilterView: View {
                 .navigationBarTitleDisplayMode(.inline)
             }
         }
-        .onChange(of: includedOptions) { _ in
+        .onChange(of: includedOptions) { _, _ in
             updateFilter()
         }
-        .onChange(of: excludedOptions) { _ in
+        .onChange(of: excludedOptions) { _, _ in
             updateFilter()
         }
-        .onChange(of: enabledFilters) { _ in
+        .onChange(of: enabledFilters) { _, _ in
             if let enabledFilter = enabledFilters.first(where: { $0.id == filter.id }) {
                 if case let .multiselect(_, included, excluded) = enabledFilter {
                     includedOptions = included
@@ -200,7 +200,7 @@ struct MultiSelectFilterGroupView: View {
                 listBody
             }
         }
-        .onChange(of: searchText) { newValue in
+        .onChange(of: searchText) { _, newValue in
             if let newValue, !newValue.isEmpty {
                 filteredOptions = allOptions.filter { $0.title.localizedCaseInsensitiveContains(newValue) }
             } else {

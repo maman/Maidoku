@@ -90,7 +90,7 @@ struct HomeChapterListView: View {
                         await loadBookmarked()
                     }
                 }
-                .onChange(of: entries) { _ in
+                .onChange(of: entries) { _, _ in
                     Task {
                         if !loadedBookmarks {
                             await loadBookmarked()

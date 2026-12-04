@@ -223,7 +223,7 @@ struct BackupsView: View {
         .background(
             GeometryReader { geo in
                 Color.clear
-                    .onChange(of: targetExportBackup) { newValue in
+                    .onChange(of: targetExportBackup) { _, newValue in
                         if newValue == backup {
                             export(url: url, sourceRect: geo.frame(in: .global))
                             targetExportBackup = nil

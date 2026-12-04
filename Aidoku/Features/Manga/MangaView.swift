@@ -213,7 +213,7 @@ struct MangaView: View {
             .onAppear {
                 viewModel.refreshReadButtonState()
             }
-            .onChange(of: editMode) { mode in
+            .onChange(of: editMode) { _, mode in
                 guard let navigationController = path.rootViewController?.navigationController
                 else { return }
                 if mode == .active {

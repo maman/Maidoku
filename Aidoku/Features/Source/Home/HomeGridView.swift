@@ -69,10 +69,10 @@ struct HomeGridView: View {
         .onAppear {
             updateItemsPerRow()
         }
-        .onChange(of: entries) { _ in
+        .onChange(of: entries) { _, _ in
             loadingMore = false
         }
-        .onChange(of: containerWidth) { width in
+        .onChange(of: containerWidth) { _, width in
             updateItemsPerRow(width: width)
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
@@ -91,7 +91,7 @@ struct HomeGridView: View {
         .onReceive(NotificationCenter.default.publisher(for: .init(AppSettings.appearance.customLandscapeRows.key))) { _ in
             updateItemsPerRow()
         }
-        .onChange(of: itemsPerRow) { newValue in
+        .onChange(of: itemsPerRow) { _, newValue in
             columns = Self.getColumns(itemsPerRow: newValue)
         }
     }

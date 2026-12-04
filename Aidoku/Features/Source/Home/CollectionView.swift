@@ -91,7 +91,7 @@ extension CollectionView {
                     widthDimension: .fractionalWidth(0.9 / max(1, columnsToFit)),
                     heightDimension: .absolute(viewHeight)
                 ),
-                subitem: item,
+                repeatingSubitem: item,
                 count: itemsPerPage
             )
             regularGroup.interItemSpacing = .fixed(spacing)

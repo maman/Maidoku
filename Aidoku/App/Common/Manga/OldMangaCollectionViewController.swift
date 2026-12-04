@@ -148,7 +148,7 @@ extension OldMangaCollectionViewController {
                 widthDimension: .fractionalWidth(1),
                 heightDimension: .estimated(containerWidth * 3 / (2 * CGFloat(itemsPerRow)))
             ),
-            subitem: item,
+            repeatingSubitem: item,
             count: itemsPerRow
         )
         group.interItemSpacing = .fixed(itemSpacing)

@@ -183,7 +183,7 @@ struct SelfHostedSourceSetupView: View {
                     }
                     .submitLabel(.done)
                     .disabled(isLoading)
-                    .onChange(of: server) { _ in
+                    .onChange(of: server) { _, _ in
                         if isLogInState {
                             state = .initial
                         }
@@ -318,10 +318,10 @@ struct SelfHostedSourceSetupView: View {
                 }
             }
         }
-        .onChange(of: name) { _ in
+        .onChange(of: name) { _, _ in
             ensureUniqueName()
         }
-        .onChange(of: server) { _ in
+        .onChange(of: server) { _, _ in
             ensureUniqueServer()
         }
         .animation(.default, value: state)

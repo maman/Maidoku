@@ -49,6 +49,11 @@ class SelectionCheckView: UIView {
     init(style: Style = .plain, frame: CGRect = .zero) {
         self.style = style
         super.init(frame: frame)
+        registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitAccessibilityContrast.self]) { (self: Self, _) in
+            if !self.isSelected {
+                self.unselectedView.layer.borderColor = UIColor.systemGray3.resolvedColor(with: self.traitCollection).cgColor
+            }
+        }
         configure()
         constrain()
     }
@@ -99,13 +104,6 @@ class SelectionCheckView: UIView {
         super.layoutSubviews()
         unselectedView.layer.cornerRadius = unselectedView.bounds.width / 2
         selectedView.layer.cornerRadius = selectedView.bounds.width / 2
-    }
-
-    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-        if !isSelected {
-            unselectedView.layer.borderColor = UIColor.systemGray3.resolvedColor(with: traitCollection).cgColor
-        }
     }
 
     func setSelected(_ selected: Bool, animated: Bool = true) {

@@ -42,7 +42,7 @@ struct WrappingHStack<Data, ID, Content>: View where Data: RandomAccessCollectio
                 .onAppear {
                     totalHeight = geometry.frame(in: .local).size.height
                 }
-                .onChange(of: geometry.size) { _ in
+                .onChange(of: geometry.size) { _, _ in
                     totalHeight = geometry.frame(in: .local).size.height
                 }
         })

@@ -76,12 +76,12 @@ struct ExpandableTextView: View {
                         .onAppear {
                             self.determineTruncation(geometry)
                         }
-                        .onChange(of: geometry.size) { _ in
+                        .onChange(of: geometry.size) { _, _ in
                             guard !expanded else { return }
                             self.determineTruncation(geometry)
                         }
                         // when the text updates, it should re-determine if it was truncated
-                        .onChange(of: self.text) { newText in
+                        .onChange(of: self.text) { _, newText in
                             self.determineTruncation(geometry, newText: newText)
                         }
                 })

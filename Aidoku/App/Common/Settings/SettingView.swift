@@ -390,30 +390,35 @@ extension SettingView {
                 pageIsActive = true
             }
         } label: {
-            NavigationLink(
-                destination: SelectDestination(
-                    setting: setting,
-                    value: value,
-                    key: key(setting.key),
-                    stringBinding: $stringBinding
-                )
-                .environment(\.settingPageContent, pageContentHandler),
-                isActive: $pageIsActive
-            ) {
-                HStack {
-                    Text(setting.title)
-                        .lineLimit(1)
-                    Spacer()
+            HStack {
+                Group {
+                    HStack {
+                        Text(setting.title)
+                            .lineLimit(1)
+                        Spacer()
 
-                    let title = value.values
-                        .firstIndex { $0 == stringBinding }
-                        .flatMap { value.titles?[safe: $0] }
-                    Text(title ?? stringBinding)
-                        .foregroundStyle(Color.secondaryLabel)
-                        .lineLimit(1)
+                        let title = value.values
+                            .firstIndex { $0 == stringBinding }
+                            .flatMap { value.titles?[safe: $0] }
+                        Text(title ?? stringBinding)
+                            .foregroundStyle(Color.secondaryLabel)
+                            .lineLimit(1)
+                    }
                 }
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
             }
             .environment(\.isEnabled, true) // remove double disabled effect
+        }
+        .navigationDestination(isPresented: $pageIsActive) {
+            SelectDestination(
+                setting: setting,
+                value: value,
+                key: key(setting.key),
+                stringBinding: $stringBinding
+            )
+            .environment(\.settingPageContent, pageContentHandler)
         }
         .foregroundStyle(.primary)
         .disabled(disabled)
@@ -459,7 +464,7 @@ extension SettingView {
                             .foregroundStyle(.primary)
                         }
                     }
-                    .onChange(of: stringBinding) { newValue in
+                    .onChange(of: stringBinding) { _, newValue in
                         SettingsStore.shared.set(key: key, value: newValue)
                     }
                 }
@@ -484,19 +489,24 @@ extension SettingView {
                 pageIsActive = true
             }
         } label: {
-            NavigationLink(
-                setting.title,
-                destination: MultiSelectDestination(
-                    setting: setting,
-                    value: value,
-                    key: key(setting.key),
-                    stringListBinding: $stringListBinding
-                )
-                .environment(\.settingPageContent, pageContentHandler),
-                isActive: $pageIsActive
-            )
+            HStack {
+                Text(setting.title)
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
             .environment(\.isEnabled, true) // remove double disabled effect
             .lineLimit(1)
+        }
+        .navigationDestination(isPresented: $pageIsActive) {
+            MultiSelectDestination(
+                setting: setting,
+                value: value,
+                key: key(setting.key),
+                stringListBinding: $stringListBinding
+            )
+            .environment(\.settingPageContent, pageContentHandler)
         }
         .foregroundStyle(.primary)
         .disabled(disabled)
@@ -546,7 +556,7 @@ extension SettingView {
                             .foregroundStyle(.primary)
                         }
                     }
-                    .onChange(of: stringListBinding) { _ in
+                    .onChange(of: stringListBinding) { _, _ in
                         SettingsStore.shared.set(key: key, value: stringListBinding)
                     }
                 }
@@ -588,7 +598,7 @@ extension SettingView {
                 EmptyView()
             }
             .labelsHidden()
-            .onChange(of: toggleValue) { newValue in
+            .onChange(of: toggleValue) { _, newValue in
                 guard !disabled else { return }
                 if (value.authToDisable ?? false) && !newValue {
                     Task {
@@ -715,7 +725,7 @@ extension SettingView {
                 .keyboardType(value.keyboardType.flatMap { UIKeyboardType(rawValue: $0) } ?? .default)
                 .submitLabel(returnKeyType)
                 .disabled(disabled)
-                .onChange(of: fieldFocused) { isFocused in
+                .onChange(of: fieldFocused) { _, isFocused in
                     // update setting value on unfocus (keyboard dismiss or submit)
                     if !isFocused {
                         SettingsStore.shared.set(key: key(setting.key), value: textValue)
@@ -1002,7 +1012,7 @@ extension SettingView {
             }
             .navigationTitle(setting.title)
             .navigationBarTitleDisplayMode(.inline)
-            .onChange(of: loginCookies) { newValue in
+            .onChange(of: loginCookies) { _, newValue in
                 let key = key(setting.key)
                 let keys = Array(newValue.keys)
                 let values = keys.map { newValue[$0]! }
@@ -1033,7 +1043,7 @@ extension SettingView {
                     commit()
                 }
             }
-            .onChange(of: loginLocalStorage) { newValue in
+            .onChange(of: loginLocalStorage) { _, newValue in
                 let key = key(setting.key)
                 for (lsKey, lsValue) in newValue {
                     SettingsStore.shared.set(key: key + Self.localStoragePrefix + lsKey, value: lsValue)
@@ -1222,33 +1232,39 @@ extension SettingView {
                 pageIsActive = true
             }
         } label: {
-            NavigationLink(
-                destination: SettingPageDestination(
-                    source: source,
-                    setting: setting,
-                    namespace: namespace,
-                    onChange: onChange,
-                    value: value
-                )
-                .environment(\.settingPageContent, pageContentHandler)
-                .environment(\.settingCustomContent, customContentHandler),
-                isActive: $pageIsActive
-            ) {
-                if let icon = value.icon {
-                    HStack(spacing: 15) {
-                        SettingHeaderView.iconView(source: source, icon: SettingHeaderView.Icon.from(icon), size: 29)
+            HStack {
+                Group {
+                    if let icon = value.icon {
+                        HStack(spacing: 15) {
+                            SettingHeaderView.iconView(source: source, icon: SettingHeaderView.Icon.from(icon), size: 29)
 
+                            Text(setting.title)
+                                .lineLimit(1)
+
+                            Spacer()
+                        }
+                    } else {
                         Text(setting.title)
                             .lineLimit(1)
-
                         Spacer()
                     }
-                } else {
-                    Text(setting.title)
-                        .lineLimit(1)
                 }
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
             }
             .environment(\.isEnabled, true) // remove double disabled effect
+        }
+        .navigationDestination(isPresented: $pageIsActive) {
+            SettingPageDestination(
+                source: source,
+                setting: setting,
+                namespace: namespace,
+                onChange: onChange,
+                value: value
+            )
+            .environment(\.settingPageContent, pageContentHandler)
+            .environment(\.settingCustomContent, customContentHandler)
         }
         .foregroundStyle(.primary)
         .disabled(disabled)
@@ -1457,7 +1473,7 @@ extension SettingView {
             Text(setting.title)
                 .lineLimit(1)
         }
-        .onChange(of: stringBinding) { newValue in
+        .onChange(of: stringBinding) { _, newValue in
             SettingsStore.shared.set(key: key(setting.key), value: newValue)
         }
         .disabled(disabled)

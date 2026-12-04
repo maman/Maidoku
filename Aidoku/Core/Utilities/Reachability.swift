@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import SystemConfiguration
 import Network
 
 enum NetworkDataType {
@@ -21,24 +20,31 @@ actor Reachability {
     private var observers: [UUID: NWPathMonitor] = [:]
     private let queue = DispatchQueue(label: "ReachabilityMonitorQueue")
 
+    // Keep a monitor alive so synchronous callers can read the latest path without
+    // starting a new monitor (whose initial path would not yet be available).
+    private static let connectionMonitor: NWPathMonitor = {
+        let monitor = NWPathMonitor()
+        monitor.start(queue: DispatchQueue(label: "ReachabilitySnapshotQueue"))
+        return monitor
+    }()
+
+    nonisolated static func startMonitoring() {
+        _ = connectionMonitor
+    }
+
     nonisolated static func getConnectionType() -> NetworkDataType {
-        guard let reachability = SCNetworkReachabilityCreateWithName(
-            kCFAllocatorDefault,
-            "www.apple.com/library/test/success.html"
-        ) else {
+        connectionType(for: connectionMonitor.currentPath)
+    }
+
+    nonisolated private static func connectionType(for path: NWPath) -> NetworkDataType {
+        guard path.status == .satisfied else { return .none }
+        if path.usesInterfaceType(.wifi) || path.usesInterfaceType(.wiredEthernet) {
+            return .wifi
+        } else if path.usesInterfaceType(.cellular) {
+            return .cellular
+        } else {
             return .none
         }
-
-        var flags = SCNetworkReachabilityFlags()
-        let gotFlags: Bool = withUnsafeMutablePointer(to: &flags) {
-            $0.withMemoryRebound(to: UInt32.self, capacity: 1) { ptr in
-                SCNetworkReachabilityGetFlags(reachability, ptr)
-            }
-        }
-
-        guard gotFlags, flags.contains(.reachable) else { return .none }
-
-        return flags.contains(.isWWAN) ? .cellular : .wifi
     }
 
     func registerConnectionTypeObserver(
@@ -48,14 +54,7 @@ actor Reachability {
         let id = UUID()
 
         monitor.pathUpdateHandler = { path in
-            let connectionType: NetworkDataType
-            if path.usesInterfaceType(.wifi) || path.usesInterfaceType(.wiredEthernet) {
-                connectionType = .wifi
-            } else if path.usesInterfaceType(.cellular) {
-                connectionType = .cellular
-            } else {
-                connectionType = .none
-            }
+            let connectionType = Self.connectionType(for: path)
             Task { @MainActor in
                 handle(connectionType)
             }

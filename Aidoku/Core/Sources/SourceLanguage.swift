@@ -64,7 +64,8 @@ enum SourceLanguage {
         return Locale(
             identifier: code.replacingOccurrences(of: "-", with: "_")
         )
-        .languageCode?
+        .language.languageCode?
+        .identifier
         .lowercased() ?? code.lowercased()
     }
 

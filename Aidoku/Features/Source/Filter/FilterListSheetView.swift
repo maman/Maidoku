@@ -389,23 +389,23 @@ private struct FilterListView: View {
                 }
             }
         }
-        .onChange(of: includedOptions) { _ in
+        .onChange(of: includedOptions) { _, _ in
             updateMultiSelectFilters()
         }
-        .onChange(of: excludedOptions) { _ in
+        .onChange(of: excludedOptions) { _, _ in
             updateMultiSelectFilters()
         }
-        .onChange(of: selectedIndexes) { _ in
+        .onChange(of: selectedIndexes) { _, _ in
             updateSortFilters()
             updateCheckFilters()
         }
-        .onChange(of: selectedOptions) { _ in
+        .onChange(of: selectedOptions) { _, _ in
             updateSelectFilters()
         }
-        .onChange(of: ascending) { _ in
+        .onChange(of: ascending) { _, _ in
             updateSortFilters()
         }
-        .onChange(of: text) { _ in
+        .onChange(of: text) { _, _ in
             updateTextFilters()
         }
     }
@@ -526,7 +526,7 @@ private struct FilterListView: View {
             }
         }
         .padding(.horizontal)
-        .onChange(of: from[filter.id]) { value in
+        .onChange(of: from[filter.id]) { _, value in
             let error = if let value {
                 if let min, value < min {
                     true
@@ -543,7 +543,7 @@ private struct FilterListView: View {
                 updateRangeFilter(id: filter.id)
             }
         }
-        .onChange(of: to[filter.id]) { value in
+        .onChange(of: to[filter.id]) { _, value in
             let error = if let value {
                 if let max, value > max {
                     true
