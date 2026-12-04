@@ -244,7 +244,7 @@ struct MangaView: View {
                     }
                 }
             }
-            .fullScreenCover(item: $openChapter, onDismiss: { targetPage = nil }) { chapter in
+            .fullScreenCover(item: $openChapter, onDismiss: { targetPage = nil }, content: { chapter in
                 SwiftUIReaderNavigationController(
                     source: viewModel.source,
                     manga: {
@@ -261,7 +261,7 @@ struct MangaView: View {
                 )
                 .ignoresSafeArea()
                 .navigationTransitionZoom(sourceID: chapter, in: transitionNamespace)
-            }
+            })
             .environment(\.editMode, $editMode)
             .clearsStaleListSelection(selectedChapters)
         }
